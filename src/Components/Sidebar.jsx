@@ -1,3 +1,4 @@
+
 import {
   Drawer,
   List,
@@ -12,7 +13,8 @@ import PeopleIcon from "@mui/icons-material/People";
 import BusinessIcon from "@mui/icons-material/Business";
 import TaskIcon from "@mui/icons-material/Task";
 
-const Sidebar = () => {
+const Sidebar = ({ open, onClose, isMobile }) => {
+
   const menuItems = [
     { title: "Dashboard", icon: <DashboardIcon /> },
     { title: "Leads", icon: <PeopleIcon /> },
@@ -20,26 +22,61 @@ const Sidebar = () => {
     { title: "Tasks", icon: <TaskIcon /> }
   ];
 
+  const sidebarWidth = open ? 220 : 70;
   return (
     <Drawer
-      variant="permanent"
+      variant={isMobile ? "temporary" : "permanent"}
+      open={isMobile ? open : true}
+      onClose={onClose}
       sx={{
-        width: 240,
+        width: isMobile ? 0 : sidebarWidth,
+        flexShrink: 0,
         "& .MuiDrawer-paper": {
-          width: 240,
-          boxSizing: "border-box"
+          width: isMobile ? 240 : sidebarWidth,
+          boxSizing: "border-box",
+          position: isMobile ? "fixed" : "relative",
+          height: "100%",
+          overflowX: "hidden",
+          transition: "width 0.3s ease",
+          borderRight: "1px solid #e0e0e0"
         }
       }}
     >
-      <List>
+
+      <List sx={{ pt: 2 }}>
         {menuItems.map((item) => (
           <ListItem key={item.title} disablePadding>
-            <ListItemButton>
-              <ListItemIcon>
+
+            <ListItemButton
+              sx={{
+                minHeight: 50,
+                px: 2,
+                justifyContent: open
+                  ? "initial"
+                  : "center"
+              }}
+            >
+
+              <ListItemIcon
+                sx={{
+                  minWidth: 0,
+                  mr: open ? 2 : 0,
+                  justifyContent: "center"
+                }}
+              >
                 {item.icon}
               </ListItemIcon>
 
-              <ListItemText primary={item.title} />
+              {open && (
+                <ListItemText
+                  primary={item.title}
+                  sx={{
+                    whiteSpace: "nowrap",
+                    opacity: open ? 1 : 0
+                }}
+                />
+              )}
+
             </ListItemButton>
           </ListItem>
         ))}
