@@ -136,15 +136,7 @@ const Login = () => {
                                     )}
                                 </button>
                             </div>
-                            <div className="flex justify-end items-center mt-1">
-
-                                <Link
-                                    to="/forgot-password"
-                                    className="text-xs  text-blue-600 hover:text-blue-700 hover:underline font-medium cursor-pointer transition"
-                                >
-                                    Forgot password?
-                                </Link>
-                            </div>
+                           
                         </div>
 
 
@@ -156,11 +148,11 @@ const Login = () => {
                             {loginMutation.isPending ? (
                                 <>
                                     <Loader2 className="w-4 h-4 animate-spin" />
-                                    <span>Signing in...</span>
+                                    <span>LOGIN...</span>
                                 </>
                             ) : (
                                 <>
-                                    <span>Sign In</span>
+                                    <span>LOGIN</span>
                                     <ArrowRight className="w-4 h-4" />
                                 </>
                             )}
@@ -168,17 +160,7 @@ const Login = () => {
                     </form>
 
 
-                    <div className="pt-2 border-t border-slate-100 text-center">
-                        <p className="text-xs text-slate-500">
-                            Don't have an account?{" "}
-                            <Link
-                                to="/signup"
-                                className="text-blue-600 hover:text-blue-700 font-bold hover:underline"
-                            >
-                                Sign Up
-                            </Link>
-                        </p>
-                    </div>
+                    
                 </div>
             </div>
         </>

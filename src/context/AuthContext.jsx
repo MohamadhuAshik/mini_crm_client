@@ -46,7 +46,7 @@ export const AuthProider = ({ children }) => {
       const login = async (payload) => {
         const response = await apiServices.loginUser(payload);
         const token = response.token;
-         console.log("token",token)
+        
         if (!token) {
             throw new Error("Token not found in login response");
         }

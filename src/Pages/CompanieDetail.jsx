@@ -19,10 +19,12 @@ import {
 import apiServices from "../api/api";
 import { useState } from "react";
 import { useEffect } from "react";
+import { useAuth } from "../context/AuthContext";
 
 const CompanieDetail = () => {
     const { id } = useParams();
     const queryClient = useQueryClient();
+    const {user} = useAuth()
 
     const [isEditing, setIsEditing] = useState(false);
     const [formData, setFormData] = useState({
@@ -188,12 +190,15 @@ const CompanieDetail = () => {
                         >
                             Back
                         </Button>
-                        <Button
-                            variant="contained"
-                            onClick={() => setIsEditing(true)}
-                        >
-                            Edit
-                        </Button>
+                        {
+                            user?.role !== "user" && <Button
+                                variant="contained"
+                                onClick={() => setIsEditing(true)}
+                            >
+                                Edit
+                            </Button>
+                        }
+
                     </div>
 
                 </Box>

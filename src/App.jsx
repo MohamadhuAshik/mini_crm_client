@@ -15,6 +15,10 @@ import AddCompanyForm from './Pages/addCompanyForm'
 import AddLeadForm from './Pages/AddLeadForm'
 import CompanieDetail from './Pages/CompanieDetail'
 import LeadDetails from './Pages/LeadDetails'
+import AddTasks from './Pages/AddTasks'
+import TaskDetails from './Pages/TaskDetails'
+import AdminManagement from './Pages/AdminManagement'
+
 
 function App() {
 
@@ -23,7 +27,7 @@ function App() {
     <>
       <Routes>
         <Route path="/" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
+        {/* <Route path="/signup" element={<Signup />} /> */}
         <Route element={<ProtectedRoute allowedRoles={["admin", "user"]} />}>
           <Route element={<MainLayout />}>
             <Route path="/dashboard" element={<Dashborad />} />
@@ -35,6 +39,10 @@ function App() {
             <Route path="/companies/details/:id" element={<CompanieDetail/>} />
             <Route path="/companies/addCompany" element={<AddCompanyForm/>} />
             <Route path="/tasks" element={<Tasks />} />
+            <Route path="/tasks/addTask" element={<AddTasks />} />
+            <Route path="/tasks/details/:id" element={<TaskDetails />} />
+            <Route path="/adminmanagement" element={<AdminManagement />} />
+      
           </Route>
 
         </Route>

@@ -17,19 +17,72 @@ import apiServices from "../api/api";
 
 
 const Signup = () => {
-  const navigate = useNavigate()
+    const navigate = useNavigate()
     const [loading, setLoading] = useState(false);
     const [showPassword, setShowPassword] = useState(false);
+    const [errors, setErrors] = useState({});
 
     const [
         signupForm, setSignupForm] = useState({
-          name:"",
-          email: "",
-          password: "",
-          phoneNumber:"",
+            name: "",
+            email: "",
+            password: "",
+            phoneNumber: "",
+            role: ""
         })
-     console.log("signupForm",signupForm)
     
+
+    const validateForm = () => {
+        const newErrors = {};
+
+
+        if (!signupForm.name.trim()) {
+            newErrors.name = "Name is required";
+        } else if (signupForm.name.trim().length < 3) {
+            newErrors.name = "Name must contain at least 3 characters";
+        }
+
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!signupForm.email.trim()) {
+            newErrors.email = "Email is required";
+        } else if (!emailRegex.test(signupForm.email.trim())) {
+            newErrors.email = "Enter a valid email address";
+        }
+        // Phone validation
+        const phoneRegex = /^[6-9]\d{9}$/;
+
+        if (!signupForm.phoneNumber.trim()) {
+            newErrors.phoneNumber = "Phone number is required";
+        } else if (!phoneRegex.test(signupForm.phoneNumber.trim())) {
+            newErrors.phoneNumber = "Enter a valid 10-digit Indian mobile number";
+        }
+
+
+        // if (!signupForm.password) {
+        //     newErrors.password = "Password is required";
+        // } else if (signupForm.password.length < 8) {
+        //     newErrors.password = "Password must contain at least 8 characters";
+        // } else if (!/[A-Z]/.test(signupForm.password)) {
+        //     newErrors.password = "Include at least one uppercase letter";
+        // } else if (!/[a-z]/.test(signupForm.password)) {
+        //     newErrors.password = "Include at least one lowercase letter";
+        // } else if (!/[0-9]/.test(signupForm.password)) {
+        //     newErrors.password = "Include at least one number";
+        // }
+
+
+        if (!["admin", "user"].includes(signupForm.role)) {
+            newErrors.role = "Please select a valid role";
+        }
+
+        setErrors(newErrors);
+
+        return Object.keys(newErrors).length === 0;
+    };
+
+
 
     const signupUser = async (payload) => {
         const response = await apiServices.signupUser(payload);
@@ -41,7 +94,6 @@ const Signup = () => {
         onSuccess: (response) => {
             console.log("Signup successful", response);
             toast.success("Signup successful!");
-            navigate("/");
         },
 
         onError: (error) => {
@@ -54,7 +106,15 @@ const Signup = () => {
 
     const handleSignup = (e) => {
         e.preventDefault();
-        signupMutation.mutate(signupForm);
+        if (!validateForm()) {
+            return;
+        }
+        signupMutation.mutate({
+            ...signupForm,
+            name: signupForm.name.trim(),
+            email: signupForm.email.trim().toLowerCase(),
+            phoneNumber: signupForm.phoneNumber.trim()
+        });
     };
 
     const handleChnage = (e) => {
@@ -66,13 +126,13 @@ const Signup = () => {
     };
     return (
         <>
-            <div className="min-h-screen bg-slate-50 flex flex-col justify-center items-center p-4 relative">
-                <div className="w-full max-w-md bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-8 space-y-6">
+            <div className=" flex items-center justify-center bg-slate-50  relative">
+                <div className="w-full max-w-xl bg-white rounded-3xl border border-slate-200/90 shadow-xl shadow-slate-200/50 p-6 sm:p-8 space-y-6">
                     <div className="text-center space-y-2">
 
                         <h1 className="text-2xl font-bold text-slate-800 tracking-tight">
 
-                            MINI CRM
+                            MINI CRM USER CREATION
                         </h1>
 
                     </div>
@@ -80,9 +140,9 @@ const Signup = () => {
                         onSubmit={handleSignup}
                         className="space-y-4">
 
-                            <div>
+                        <div>
                             <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
-                               Name
+                                Name
                             </label>
                             <div className="relative">
                                 <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">
@@ -99,6 +159,11 @@ const Signup = () => {
                                     autoComplete="name"
                                 />
                             </div>
+                            {errors.name && (
+                                <p className="text-xs text-red-500 mt-1">
+                                    {errors.name}
+                                </p>
+                            )}
                         </div>
 
                         <div>
@@ -120,9 +185,14 @@ const Signup = () => {
                                     autoComplete="email"
                                 />
                             </div>
+                            {errors.email && (
+                                <p className="text-xs text-red-500 mt-1">
+                                    {errors.email}
+                                </p>
+                            )}
                         </div>
 
-  <div>
+                        <div>
                             <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
                                 Phone Number
                             </label>
@@ -141,6 +211,11 @@ const Signup = () => {
                                     autoComplete="phoneNumber"
                                 />
                             </div>
+                            {errors.phoneNumber && (
+                                <p className="text-xs text-red-500 mt-1">
+                                    {errors.phoneNumber}
+                                </p>
+                            )}
                         </div>
 
 
@@ -183,9 +258,34 @@ const Signup = () => {
                                     )}
                                 </button>
                             </div>
-                            
-                        </div>
 
+                            {errors.password && (
+                                <p className="text-xs text-red-500 mt-1">
+                                    {errors.password}
+                                </p>
+                            )}
+                        </div>
+                        <div>
+                            <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">
+                                Select Role
+                            </label>
+
+                            <select
+                                name="role"
+                                value={signupForm.role}
+                                onChange={handleChnage}
+                                disabled={loading}
+                                className="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition"
+                            >
+                                <option value="user">user</option>
+                                <option value="admin">admin</option>
+                            </select>
+                            {errors.role && (
+                                <p className="text-xs text-red-500 mt-1">
+                                    {errors.role}
+                                </p>
+                            )}
+                        </div>
 
                         <button
                             type="submit"
@@ -195,11 +295,11 @@ const Signup = () => {
                             {loading ? (
                                 <>
                                     <Loader2 className="w-4 h-4 animate-spin" />
-                                    <span>Sign in...</span>
+                                    <span>Create...</span>
                                 </>
                             ) : (
                                 <>
-                                    <span>Sign Up</span>
+                                    <span>Create User</span>
                                     <ArrowRight className="w-4 h-4" />
                                 </>
                             )}
@@ -207,17 +307,7 @@ const Signup = () => {
                     </form>
 
 
-                    <div className="pt-2 border-t border-slate-100 text-center">
-                        <p className="text-xs text-slate-500">
-                            Already have an account?{" "}
-                            <Link
-                                to="/"
-                                className="text-blue-600 hover:text-blue-700 font-bold hover:underline"
-                            >
-                                Sign in
-                            </Link>
-                        </p>
-                    </div>
+
                 </div>
             </div>
         </>

@@ -21,8 +21,8 @@ const Sidebar = ({ open, onClose, isMobile }) => {
    console.log("Sidebar component rendered");
 
   const navigate = useNavigate()
-  const { user, logout } = useAuth();
-  console.log("user",user)
+  const { user } = useAuth();
+  
 
   const menuItems =
     user?.role === "admin" ? adminMenu : userMenu;

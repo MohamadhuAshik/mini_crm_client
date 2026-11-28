@@ -8,7 +8,8 @@ export const adminMenu = [
     { title: "Leads", icon: <PeopleIcon />, route: "/leads" },
     { title: "Companies", icon: <BusinessIcon />, route: "/companies" },
     { title: "Tasks", icon: <TaskIcon />, route: "/tasks" },
-    { title: "Tasksssss", icon: <TaskIcon />, route: "/tasks" }
+    { title: "Add User", icon: <PeopleIcon />, route: "/adminmanagement" },
+   
 ];
 
 export const userMenu = [

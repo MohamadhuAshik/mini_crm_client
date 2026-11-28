@@ -14,6 +14,8 @@ import {
    IconButton, Tooltip
 } from "@mui/material";
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { useEffect } from 'react';
 
 
 
@@ -22,6 +24,7 @@ import { useNavigate } from 'react-router-dom';
 
 const Companies = () => {
   const navigate = useNavigate()
+  const {user} = useAuth()
   const queryClient = useQueryClient();
   const columns = [
   {
@@ -81,24 +84,24 @@ const Companies = () => {
       </Tooltip>
     ),
   },
-  {
-    field: "delete",
-    headerName: "Delete",
-    sortable: false,
-    filterable: false,
-    width: 80,
-    renderCell: (params) => (
-      <Tooltip title="Delete Company">
-        <IconButton
-          color="error"
-          onClick={() => handleDeleteCompany(params.row._id)}
-          disabled={deleteCompanyMutation.isPending}
-        >
-          <DeleteIcon />
-        </IconButton>
-      </Tooltip>
-    ),
-  },
+  // {
+  //   field: "delete",
+  //   headerName: "Delete",
+  //   sortable: false,
+  //   filterable: false,
+  //   width: 80,
+  //   renderCell: (params) => (
+  //     <Tooltip title="Delete Company">
+  //       <IconButton
+  //         color="error"
+  //         onClick={() => handleDeleteCompany(params.row._id)}
+  //         disabled={deleteCompanyMutation.isPending}
+  //       >
+  //         <DeleteIcon />
+  //       </IconButton>
+  //     </Tooltip>
+  //   ),
+  // },
 ];
 
   const [paginationModel, setPaginationModel] = useState(
@@ -108,20 +111,30 @@ const Companies = () => {
     }
   );
   const [search, setSearch] = useState("");
+  const [debouncedSearch, setDebouncedSearch] = useState("");
 
+  useEffect(() => {
+    const timer = setTimeout(() => {
+        setDebouncedSearch(search);
+    }, 500);
+
+    return () => {
+        clearTimeout(timer);
+    };
+}, [search]);
   const { data, isLoading, isError, error } = useQuery({
     queryKey: [
       "companies",
       paginationModel.page,
       paginationModel.pageSize,
-      search
+      debouncedSearch
     ],
 
     queryFn: () =>
       apiServices.getAllCompaniesData({
         page: paginationModel.page + 1,
         limit: paginationModel.pageSize,
-        search
+        search:debouncedSearch
       }),
 
     placeholderData: (previousData) => previousData
@@ -167,9 +180,12 @@ const handleDeleteCompany = (id) => {
       <Typography variant="h5"> 
         Companies
       </Typography>
-      <button onClick={handleAddCompanyClick} className='border p-2 rounded uppercase bg-blue-500 text-white cursor-pointer'>
+       {
+        user?.role !=="user" &&   <button onClick={handleAddCompanyClick} className='border p-2 rounded uppercase bg-blue-500 text-white cursor-pointer'>
         Add Company
       </button>
+      }
+
     </div>
 
       <TextField

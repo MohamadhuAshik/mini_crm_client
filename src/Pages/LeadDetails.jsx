@@ -20,9 +20,11 @@ import {
 import apiServices from "../api/api";
 import { useEffect } from "react";
 import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
 
 const LeadDetails = () => {
     const { id } = useParams();
+    const {user} = useAuth()
      const [isEditing, setIsEditing] = useState(false);
          const queryClient = useQueryClient();
 
@@ -296,7 +298,10 @@ const LeadDetails = () => {
                                     )}
                                 </TextField>
 
-                                <TextField
+  {
+    user?.role !=="user" && (
+        <>
+         <TextField
                                     select
                                     label="Company"
                                     name="company"
@@ -338,6 +343,10 @@ const LeadDetails = () => {
                                         </MenuItem>
                                     ))}
                                 </TextField>
+        </>
+    )
+  }
+                               
 
                                 <Stack direction="row" spacing={2}>
                                     <Button

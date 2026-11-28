@@ -3,36 +3,54 @@ import axiosInstance from "./axiosInstense";
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:4000/api/v1"
 
 const loginUser = async (payload) => {
-    console.log("payload", payload)
-    const response = await axios.post(`${API_URL}/user/login`, payload);
-    return response.data;
+    try {
+
+        const response = await axios.post(`${API_URL}/user/login`, payload);
+        return response.data;
+    } catch (err) {
+        console.log(err)
+        throw err
+    }
 };
 
 const signupUser = async (payload) => {
-    console.log("payload", payload)
-    const response = await axios.post(`${API_URL}/user/signup`, payload);
-    return response.data;
+    try {
+
+        const response = await axios.post(`${API_URL}/user/signup`, payload);
+        return response.data;
+    } catch (err) {
+        console.log(err)
+        throw err
+    }
+
 };
 
 const getProfile = async () => {
-    const response = await axiosInstance.get(`${API_URL}/user/getprofile`);
-    return response?.data;
+    try {
+        const response = await axiosInstance.get(`${API_URL}/user/getprofile`);
+        return response?.data;
+    } catch (err) {
+        console.log(err)
+        throw err
+    }
+
 };
 
 
-const getAllLeadsData = async ({ page, limit, search } = {}) => {
+const getAllLeadsData = async ({ page, limit, search, status } = {}) => {
     try {
         const response = await axiosInstance.get(`${API_URL}/lead/getAllLeads`, {
             params: {
                 page,
                 limit,
-                search
+                search,
+                status
             }
         })
         return response.data
     } catch (err) {
         console.log(err)
-        return err
+        throw err;
     }
 }
 const getAllCompaniesData = async ({ page, limit, search } = {}) => {
@@ -44,31 +62,31 @@ const getAllCompaniesData = async ({ page, limit, search } = {}) => {
                 search
             }
         })
-        console.log("response.data", response.data)
+       
         return response.data
     } catch (err) {
         console.log(err)
-        return err
+        throw err;
     }
 }
 const getCompaniesData = async (id) => {
     try {
         const response = await axiosInstance.get(`${API_URL}/company/getCompanyDetails/${id}`)
-        console.log("response.data", response.data)
+      
         return response.data
     } catch (err) {
         console.log(err)
-        return err
+        throw err;
     }
 }
 const getLeadData = async (id) => {
     try {
         const response = await axiosInstance.get(`${API_URL}/lead/getLeadDetails/${id}`)
-        console.log("response.data", response.data)
+        
         return response.data
     } catch (err) {
         console.log(err)
-        return err
+        throw err;
     }
 }
 const getAllUsersData = async ({ page, limit, search } = {}) => {
@@ -80,11 +98,11 @@ const getAllUsersData = async ({ page, limit, search } = {}) => {
                 search
             }
         })
-        console.log("response.data", response.data)
+       
         return response.data
     } catch (err) {
         console.log(err)
-        return err
+        throw err;
     }
 }
 const createCompanyData = async (payload) => {
@@ -93,7 +111,7 @@ const createCompanyData = async (payload) => {
         return response.data
     } catch (err) {
         console.log(err)
-        return err
+        throw err;
     }
 }
 const createLeadData = async (payload) => {
@@ -102,7 +120,7 @@ const createLeadData = async (payload) => {
         return response.data
     } catch (err) {
         console.log(err)
-        return err
+        throw err;
     }
 }
 const updateLeadData = async (payload) => {
@@ -145,6 +163,74 @@ const deleteLeadData = async (id) => {
         throw error;
     }
 };
+
+const getAllTaskData = async ({ page, limit, search } = {}) => {
+    try {
+        const response = await axiosInstance.get(`${API_URL}/task/getAllTasks`, {
+            params: {
+                page,
+                limit,
+                search
+            }
+        })
+      
+        return response.data
+    } catch (err) {
+        console.log(err)
+        throw err;
+    }
+}
+const createTaskData = async (payload) => {
+    try {
+        const response = await axiosInstance.post(`${API_URL}/task/createTask`, payload)
+        return response.data
+    } catch (err) {
+        console.log(err)
+        throw err;
+    }
+}
+
+
+const getLeadAssignedUserData = async (id) => {
+    try {
+        const response = await axiosInstance.get(`${API_URL}/lead/getLeadAssignedUser/${id}`)
+        
+        return response.data
+    } catch (err) {
+        console.log(err)
+        throw err;
+    }
+}
+
+const getTaskData = async (id) => {
+    try {
+        const response = await axiosInstance.get(`${API_URL}/task/getTaskDetails/${id}`)
+        
+        return response.data
+    } catch (err) {
+        console.log(err)
+        throw err;
+    }
+}
+const updateTaskData = async (payload) => {
+    try {
+        const response = await axiosInstance.put(`${API_URL}/task/updateTask/${payload?.id}`, payload.updatedData)
+        return response.data
+    } catch (err) {
+        console.log(err)
+        throw err;
+    }
+}
+
+const getDashboardStats = async () => {
+    try {
+        const response = await axiosInstance.get(`${API_URL}/dashboard/getDashboardData`)
+        return response.data
+
+    } catch (err) {
+        throw err
+    }
+}
 const apiServices = {
     loginUser,
     signupUser, getProfile,
@@ -158,7 +244,13 @@ const apiServices = {
     updateLeadData,
     updataCompanyData,
     deleteCompanyData,
-    deleteLeadData
+    deleteLeadData,
+    getAllTaskData,
+    createTaskData,
+    getLeadAssignedUserData,
+    getTaskData,
+    updateTaskData,
+    getDashboardStats
 }
 
 export default apiServices

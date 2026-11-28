@@ -70,12 +70,17 @@ const AddLeadForm = () => {
             navigate("/leads");
         },
 
-        onError: (error) => {
-            setErrorMessage(
-                error?.response?.data?.message ||
-                "Failed to create lead"
-            );
-        }
+       onError: (error) => {
+        console.log("Create Lead Error:", error);
+        console.log("Error Response:", error?.response?.data);
+
+        const message =
+            error?.response?.data?.message ||
+            error?.message ||
+            "Failed to create lead";
+
+        setErrorMessage(message);
+    }
     });
 
     const handleChange = (e) => {
