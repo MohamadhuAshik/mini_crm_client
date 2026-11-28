@@ -28,9 +28,9 @@ const Signup = () => {
             email: "",
             password: "",
             phoneNumber: "",
-            role: ""
+            role: "user"
         })
-    
+
 
     const validateForm = () => {
         const newErrors = {};
@@ -73,9 +73,9 @@ const Signup = () => {
         // }
 
 
-        if (!["admin", "user"].includes(signupForm.role)) {
-            newErrors.role = "Please select a valid role";
-        }
+        // if (!["admin", "user"].includes(signupForm.role)) {
+        //     newErrors.role = "Please select a valid role";
+        // }
 
         setErrors(newErrors);
 
@@ -94,6 +94,18 @@ const Signup = () => {
         onSuccess: (response) => {
             console.log("Signup successful", response);
             toast.success("Signup successful!");
+            setSignupForm({
+                name: "",
+                email: "",
+                password: "",
+                phoneNumber: "",
+                role: "user"
+            });
+
+            setErrors({});
+
+
+            setShowPassword(false);
         },
 
         onError: (error) => {
@@ -115,6 +127,7 @@ const Signup = () => {
             email: signupForm.email.trim().toLowerCase(),
             phoneNumber: signupForm.phoneNumber.trim()
         });
+
     };
 
     const handleChnage = (e) => {
