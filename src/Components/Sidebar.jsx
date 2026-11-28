@@ -12,15 +12,22 @@ import DashboardIcon from "@mui/icons-material/Dashboard";
 import PeopleIcon from "@mui/icons-material/People";
 import BusinessIcon from "@mui/icons-material/Business";
 import TaskIcon from "@mui/icons-material/Task";
+import { Route, useNavigate } from "react-router-dom";
+
+import { adminMenu, userMenu } from "../routes/route";
+import { useAuth } from "../context/AuthContext";
 
 const Sidebar = ({ open, onClose, isMobile }) => {
+   console.log("Sidebar component rendered");
 
-  const menuItems = [
-    { title: "Dashboard", icon: <DashboardIcon /> },
-    { title: "Leads", icon: <PeopleIcon /> },
-    { title: "Companies", icon: <BusinessIcon /> },
-    { title: "Tasks", icon: <TaskIcon /> }
-  ];
+  const navigate = useNavigate()
+  const { user, logout } = useAuth();
+  console.log("user",user)
+
+  const menuItems =
+    user?.role === "admin" ? adminMenu : userMenu;
+
+
 
   const sidebarWidth = open ? 220 : 70;
   return (
@@ -42,12 +49,14 @@ const Sidebar = ({ open, onClose, isMobile }) => {
         }
       }}
     >
+   
 
       <List sx={{ pt: 2 }}>
         {menuItems.map((item) => (
           <ListItem key={item.title} disablePadding>
 
             <ListItemButton
+              onClick={() => navigate(item?.route)}
               sx={{
                 minHeight: 50,
                 px: 2,
@@ -73,7 +82,7 @@ const Sidebar = ({ open, onClose, isMobile }) => {
                   sx={{
                     whiteSpace: "nowrap",
                     opacity: open ? 1 : 0
-                }}
+                  }}
                 />
               )}
 
@@ -81,6 +90,8 @@ const Sidebar = ({ open, onClose, isMobile }) => {
           </ListItem>
         ))}
       </List>
+      
+ 
     </Drawer>
   );
 };

@@ -5,12 +5,38 @@ import {
     Typography,
     Avatar,
     IconButton,
+    Menu,
+    MenuItem,
+    Divider
 } from "@mui/material";
 
 import MenuIcon from "@mui/icons-material/Menu";
+import { useState } from "react";
+import { useAuth } from "../context/AuthContext";
+import { useNavigate } from "react-router-dom";
 
 const Topbar = ({ onMenuClick }) => {
-    console.log("onMenuClick", onMenuClick)
+    const navigate = useNavigate()
+    const {user,logout} = useAuth()
+    const [openDropdown, setOpenDropdown] = useState(null);
+    const handleProfileClick = (event) => {
+        setOpenDropdown(event.currentTarget);
+    };
+
+    const handleClose = () => {
+        setOpenDropdown(null);
+    };
+
+    const handleMyProfile = () => {
+        handleClose();
+        navigate("/profile");
+    };
+
+   
+    const handleLogout = () => {
+        handleClose();
+        logout();
+    };
     return (
         <AppBar
             position="static"
@@ -38,9 +64,39 @@ const Topbar = ({ onMenuClick }) => {
 
                
 
-                <Avatar sx={{ ml: 2 }}>
-                    A
+                <Avatar onClick = {handleProfileClick} sx={{ ml: 2 }}>
+                       {user?.name?.charAt(0).toUpperCase() || "U"}
                 </Avatar>
+
+                 <Menu
+                    anchorEl={openDropdown}
+                    open={Boolean(openDropdown)}
+                    onClose={handleClose}
+                    anchorOrigin={{
+                        vertical: "bottom",
+                        horizontal: "right"
+                    }}
+                    sx={{width:"100%"}}
+                    transformOrigin={{
+                        vertical: "top",
+                        horizontal: "right"
+                    }}
+                >
+
+                    <MenuItem onClick={handleMyProfile}>
+                        My Profile
+                    </MenuItem>
+
+                    <Divider />
+
+                    <MenuItem
+                        onClick={handleLogout}
+                        sx={{ color: "error.main" }}
+                    >
+                        Logout
+                    </MenuItem>
+
+                </Menu>
 
             </Toolbar>
         </AppBar>
