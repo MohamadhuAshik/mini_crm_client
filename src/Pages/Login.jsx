@@ -31,7 +31,7 @@ const Login = () => {
 
     const handleGoogleLogin = () => {
         window.location.href =
-            `http://localhost:4000/api/v1/user/google`;
+            `${import.meta.env.VITE_API_URL}/user/google`;
     };
 
 
