@@ -20,6 +20,7 @@ import AdminManagement from './Pages/AdminManagement'
 
 import MainLayout from './layout/MainLayout'
 import AddCompanyForm from './Pages/AddCompanyForm'
+import GoogleSuccess from './Pages/GoogleSuccess'
 function App() {
 
 
@@ -28,6 +29,10 @@ function App() {
       <Routes>
         <Route path="/" element={<Login />} />
         {/* <Route path="/signup" element={<Signup />} /> */}
+        <Route
+            path="/google-success"
+            element={<GoogleSuccess />}
+        />
         <Route element={<ProtectedRoute allowedRoles={["admin", "user"]} />}>
           <Route element={<MainLayout/>}>
             <Route path="/dashboard" element={<Dashborad />} />

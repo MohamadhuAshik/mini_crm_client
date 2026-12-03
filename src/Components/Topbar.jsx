@@ -17,7 +17,8 @@ import { useNavigate } from "react-router-dom";
 
 const Topbar = ({ onMenuClick }) => {
     const navigate = useNavigate()
-    const {user,logout} = useAuth()
+    const { user, logout } = useAuth()
+    console.log("user", user)
     const [openDropdown, setOpenDropdown] = useState(null);
     const handleProfileClick = (event) => {
         setOpenDropdown(event.currentTarget);
@@ -32,7 +33,7 @@ const Topbar = ({ onMenuClick }) => {
         navigate("/profile");
     };
 
-   
+
     const handleLogout = () => {
         handleClose();
         logout();
@@ -62,13 +63,18 @@ const Topbar = ({ onMenuClick }) => {
                     Mini CRM
                 </Typography>
 
-               
 
-                <Avatar onClick = {handleProfileClick} sx={{ ml: 2 }}>
-                       {user?.name?.charAt(0).toUpperCase() || "U"}
+
+                <Avatar
+                    onClick={handleProfileClick}
+                    sx={{ ml: 2, cursor: "pointer" }}
+                    src={user?.profileImage || ""}
+                >
+                    {!user?.profileImage &&
+                        (user?.name?.charAt(0).toUpperCase() || "U")
+                    }
                 </Avatar>
-
-                 <Menu
+                <Menu
                     anchorEl={openDropdown}
                     open={Boolean(openDropdown)}
                     onClose={handleClose}
@@ -76,7 +82,7 @@ const Topbar = ({ onMenuClick }) => {
                         vertical: "bottom",
                         horizontal: "right"
                     }}
-                    sx={{width:"100%"}}
+                    sx={{ width: "100%" }}
                     transformOrigin={{
                         vertical: "top",
                         horizontal: "right"

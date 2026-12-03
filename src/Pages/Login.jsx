@@ -12,13 +12,14 @@ import { toast } from "sonner";
 
 import { Link, useNavigate } from "react-router-dom";
 import apiServices from "../api/api";
-import {useAuth} from "../context/AuthContext";
+import { useAuth } from "../context/AuthContext";
+import { useEffect } from "react";
 
 
 const Login = () => {
-    const {login} = useAuth()
+    const { login } = useAuth()
     const navigate = useNavigate()
-    
+
     const [showPassword, setShowPassword] = useState(false);
 
     const [
@@ -27,9 +28,12 @@ const Login = () => {
             password: ""
         })
 
-   
 
-   
+    const handleGoogleLogin = () => {
+        window.location.href =
+            `http://localhost:4000/api/v1/user/google`;
+    };
+
 
     const loginMutation = useMutation({
         mutationFn: login,
@@ -136,7 +140,7 @@ const Login = () => {
                                     )}
                                 </button>
                             </div>
-                           
+
                         </div>
 
 
@@ -154,13 +158,21 @@ const Login = () => {
                                 <>
                                     <span>LOGIN</span>
                                     <ArrowRight className="w-4 h-4" />
+
+
                                 </>
                             )}
                         </button>
+
                     </form>
 
+                    <button
 
-                    
+                        onClick={handleGoogleLogin}
+                        className="w-full mt-2 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-semibold text-sm shadow-md shadow-blue-500/20 transition flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+                    >Google Login</button>
+
+
                 </div>
             </div>
         </>
