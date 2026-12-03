@@ -32,6 +32,8 @@ const Login = () => {
     const handleGoogleLogin = () => {
         window.location.href =
             `${import.meta.env.VITE_API_URL}/user/google`;
+            // `https://mini-crm-server-three.vercel.app/api/v1/user/google`;
+            // `http://localhost:4000/api/v1/user/google`;
     };
 
 
