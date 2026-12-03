@@ -21,7 +21,7 @@ const GoogleSuccess = () => {
             navigate("/dashboard", { replace: true });
         } else {
             toast.error("Google Login Faileds");
-            navigate("/login", { replace: true });
+            navigate("/", { replace: true });
         }
     }, [navigate]);
 
